@@ -16,3 +16,18 @@
 
 
 [Resultado](https://jhordybarrera.github.io/problema-tablero-ajedrez/)
+
+## Aplicación interactiva
+
+Selecciona cualquiera de las 64 casillas para consultar su posición, el valor
+individual y el acumulado hasta esa posición. La gráfica sincroniza la
+selección con el crecimiento de los valores individuales; utiliza una escala
+logarítmica en base 2 para representar con claridad el rango completo.
+
+Los cálculos usan `BigInt`:
+
+- Valor en la casilla `n`: `C(n) = 2^(n-1)`.
+- Total acumulado hasta la casilla `n`: `T(n) = 2^n - 1`.
+
+El tablero inicia con la casilla 10 seleccionada como ejemplo. La casilla 64
+contiene `2^63` y su acumulado es `2^64 - 1`.

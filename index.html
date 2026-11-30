@@ -2,13 +2,86 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tablero</title>
-  <script src="index.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="Explora el crecimiento exponencial de los granos de trigo en un tablero de ajedrez.">
+  <title>El tablero exponencial</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="index.js" defer></script>
 </head>
-<body class="grid grid-cols-8 min-h-screen">
-  
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <p class="eyebrow">Una historia de crecimiento</p>
+      <h1>El tablero exponencial</h1>
+      <p class="intro">
+        Un grano en la primera casilla, y el doble en cada casilla siguiente.
+        Explora cómo crece esta progresión.
+      </p>
+    </header>
+
+    <div class="dashboard">
+      <section class="card board-card" aria-labelledby="board-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / Explora</p>
+            <h2 id="board-heading">Tablero de ajedrez</h2>
+          </div>
+          <span class="board-size">8 × 8</span>
+        </div>
+        <div id="board" class="board" aria-label="Tablero exponencial de 64 casillas"></div>
+        <p class="board-hint">Selecciona una casilla para explorar sus valores.</p>
+      </section>
+
+      <section class="card details-card" aria-labelledby="details-heading" aria-live="polite">
+        <p class="eyebrow">02 / Resultado</p>
+        <h2 id="details-heading">Tu selección</h2>
+
+        <div class="selected-position">
+          <span class="detail-label">Casilla seleccionada</span>
+          <p class="selected-number">#<span id="selected-square">10</span></p>
+        </div>
+
+        <dl class="value-list">
+          <div class="value-item">
+            <dt>Valor individual</dt>
+            <dd id="individual-value">512</dd>
+          </div>
+          <div class="value-item">
+            <dt>Total acumulado</dt>
+            <dd id="accumulated-value">1.023</dd>
+          </div>
+        </dl>
+
+        <div class="formula-card">
+          <p class="detail-label">Fórmulas</p>
+          <p><span>Valor individual</span><code>C(n) = 2<sup>n−1</sup></code></p>
+          <p><span>Total acumulado</span><code>T(n) = 2<sup>n</sup> − 1</code></p>
+          <small>n representa la posición de la casilla.</small>
+        </div>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="chart-heading">
+        <div class="section-heading chart-heading">
+          <div>
+            <p class="eyebrow">03 / Observa</p>
+            <h2 id="chart-heading">Crecimiento exponencial</h2>
+          </div>
+          <span class="chart-legend"><span aria-hidden="true"></span>Casilla seleccionada</span>
+        </div>
+        <div class="chart-scroll">
+          <svg id="growth-chart" class="growth-chart" viewBox="0 0 760 340" role="img"
+               aria-labelledby="chart-title chart-description">
+            <title id="chart-title">Valores individuales por casilla</title>
+            <desc id="chart-description">
+              Gráfica de las 64 potencias de dos. El eje vertical usa una escala logarítmica en base dos.
+            </desc>
+          </svg>
+        </div>
+        <p class="chart-note">Eje vertical en escala log₂ para visualizar las 64 posiciones con precisión.</p>
+      </section>
+    </div>
+    <footer class="page-footer">Cada casilla duplica el valor de la anterior.</footer>
+  </main>
 </body>
 </html>
