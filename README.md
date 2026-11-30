@@ -15,4 +15,4 @@
 
 
 
-[Resultado](https://jbarreraballestas.github.io/problema-tablero-ajedrez/)
+[Resultado](https://jhordybarrera.github.io/problema-tablero-ajedrez/)
